@@ -1,0 +1,9 @@
+{
+  "appId": "com.hossamalshazly.promptvault",
+  "appName": "خزنة البرومتات",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#1A1410"
+  }
+}

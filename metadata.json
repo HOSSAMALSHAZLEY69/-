@@ -1,0 +1,6 @@
+{
+  "name": "خزنة البرومتات",
+  "description": "خزنة شخصية لحفظ وتنظيم وإعادة استخدام برومتات الذكاء الاصطناعي للصور والفيديو والتطبيقات والنصوص والصوت، تعمل بالكامل بدون إنترنت.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

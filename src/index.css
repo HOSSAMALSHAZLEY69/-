@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --vault-bg: #F7F0E1;
+    --vault-surface: #FFFDF8;
+    --vault-surface-alt: #EFE5D1;
+    --vault-text: #261C14;
+    --vault-muted: #75624C;
+    --vault-accent: #C99622;
+    --vault-accent-ink: #1A1410;
+    --vault-border: rgba(38, 28, 20, 0.1);
+  }
+
+  .dark {
+    --vault-bg: #1A1410;
+    --vault-surface: #2A2118;
+    --vault-surface-alt: #34291E;
+    --vault-text: #F6ECD6;
+    --vault-muted: #B09A7C;
+    --vault-accent: #D4A73A;
+    --vault-accent-ink: #1A1410;
+    --vault-border: rgba(246, 236, 214, 0.09);
+  }
+
+  html {
+    font-family: 'Cairo', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--vault-bg);
+    color: var(--vault-text);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--vault-bg);
+    color: var(--vault-text);
+    overscroll-behavior-y: contain;
+    min-height: 100dvh;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  .font-latin {
+    font-family: 'Inter', 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Native-feeling warm scrollbars on desktop pointing devices */
+@media (pointer: fine) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(176, 154, 124, 0.35) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(176, 154, 124, 0.32);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(212, 167, 58, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

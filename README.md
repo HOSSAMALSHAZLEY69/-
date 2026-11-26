@@ -1,11 +1,59 @@
-<div align="center">
+# خزنة البرومتات (Prompt Vault)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+تطبيق ويب تقدمي (PWA) مصمم بعناية لصنّاع المحتوى بالذكاء الاصطناعي ومهندسي البرومتات الناطقين بالعربية. يعمل بالكامل **بدون إنترنت** وتُخزَّن جميع البرومتات والأقسام والصور محلياً على جهازك باستخدام **IndexedDB (Dexie)**.
 
-  <h1>Built with AI Studio</h2>
+---
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## المميزات الأساسية
+- واجهة عربية كاملة (`RTL`) بخطوط **Cairo** و **Inter** مع دعم `dir="auto"` لنصوص البرومتات الإنجليزية والعربية.
+- ثيم ليلي دافئ (بني وذهبي) وثيم نهاري كريمي مع خيار التبديل التلقائي حسب النظام.
+- نظام أقسام من مستويين (قسم رئيسي ← قسم فرعي) مع ألوان مخصصة، أيقونات، سحب وإفلات لإعادة الترتيب، ودمج الأقسام.
+- متغيرات ذكية داخل البرومت مثل `{الموضوع}` أو `{subject}` تُعبَّأ تلقائياً في نافذة منبثقة قبل النسخ.
+- ضغط تلقائي للصور المرفقة (حتى `1200px` بصيغة JPEG) مع فصل الصور المصغّرة لضمان سرعة التصفح مع مئات البرومتات.
+- نسخ احتياطي كامل بصيغة `JSON` (يشمل الصور) مع تخطي البرومتات المكررة عند الاستيراد.
+- حفظ تلقائي للمسودات أثناء الكتابة، وتحديد متعدد بالضغط المطوّل لنقل أو حذف أو وسم العناصر دفعة واحدة.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+---
 
-</div>
+## التشغيل محلياً (Development)
+
+```bash
+npm install
+npm run dev
+```
+
+لبناء نسخة الإنتاج الجاهزة للنشر أو التغليف:
+
+```bash
+npm run build
+```
+
+---
+
+## تحويل التطبيق إلى ملف أندرويد (Android APK) عبر Capacitor
+
+التطبيق مهيّأ بملف `capacitor.config.json` ومخرجات البناء في مجلد `dist/`. لتحويله إلى تطبيق أندرويد:
+
+1. ثبّت أدوات Capacitor وأضف منصة Android:
+```bash
+npm install @capacitor/core
+npm install -D @capacitor/cli @capacitor/android
+npx cap add android
+```
+
+2. ابنِ واجهة الويب وزامنها مع مشروع Android:
+```bash
+npm run build
+npx cap sync android
+```
+
+3. افتح المشروع في **Android Studio**:
+```bash
+npx cap open android
+```
+
+4. من داخل Android Studio اختر **Build → Build Bundle(s) / APK(s) → Build APK(s)** لاستخراج ملف الـ APK.
+
+---
+
+**إعداد:** م. حسام الشاذلي - عالم الذكاء الاصطناعي
